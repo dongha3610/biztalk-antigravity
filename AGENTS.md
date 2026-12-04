@@ -28,7 +28,7 @@
   - `mcp_config.json`: `github`, `context7`, `playwright` MCP 서버 연결
   - `skills/karpathy-guidelines/SKILL.md`: 코드 작성/리뷰/리팩토링 행동 지침
   - `skills/frontend-design/SKILL.md`: UI 설계 및 스타일링 지침
-- 참고: STEP 1(환경 준비) 및 STEP 2(백엔드 구현·검증)가 완료되었으며, STEP 3(프론트엔드 구현)도 완료되었습니다. `frontend/js/app.js`는 같은 서버 주소(`API_BASE = ""`)로 API를 호출합니다.
+- 참고: STEP 1(환경 준비) 및 STEP 2(백엔드 구현·검증)가 완료되었으며, STEP 3(프론트엔드 구현)도 완료되었습니다. 프론트엔드는 Vercel 배포(Root Directory `backend`)를 위해 `backend/public/`에 있으며, `app.js`는 같은 서버 주소(`API_BASE = ""`)로 API를 호출합니다. 로컬에서는 FastAPI가 `public/`을 서비스하고, Vercel(`VERCEL` 환경 변수)에서는 플랫폼이 서비스합니다.
 
 ### 목표 디렉토리 구조 (`PRD_업무말투변환기.md` §6 기준)
 ```text
@@ -44,13 +44,13 @@ biztalk_antigravity/
 │   │   └── templates.py        # 수신 대상별 시스템 프롬프트 템플릿
 │   ├── models/
 │   │   └── schemas.py          # Pydantic 요청/응답 스키마
-│   └── requirements.txt        # 최신 패키지 버전 명시
-├── frontend/
-│   ├── index.html              # 메인 UI
-│   ├── css/
-│   │   └── style.css           # 스타일시트
-│   └── js/
-│       └── app.js              # API 호출, 로딩 상태, 복사 기능
+│   ├── requirements.txt        # 최신 패키지 버전 명시
+│   └── public/                 # 프론트엔드 (Vercel Root=backend에서 CDN으로 서비스)
+│       ├── index.html          # 메인 UI
+│       ├── css/
+│       │   └── style.css       # 스타일시트
+│       └── js/
+│           └── app.js          # API 호출, 로딩 상태, 복사 기능
 ├── .env                        # UPSTAGE_API_KEY (절대 커밋 금지)
 ├── .gitignore
 ├── PRD_업무말투변환기.md

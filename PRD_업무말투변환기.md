@@ -214,14 +214,14 @@ biztalk_antigravity/
 │   │   └── templates.py        # 대상별 프롬프트 템플릿
 │   ├── models/
 │   │   └── schemas.py          # Pydantic 요청/응답 스키마
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── public/                 # 프론트엔드 (Vercel이 CDN으로 서비스)
+│       ├── index.html
+│       ├── css/
+│       │   └── style.css
+│       └── js/
+│           └── app.js
 │
-├── frontend/
-│   ├── index.html
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── app.js
 ├── .env                    # API 키 (git 제외)
 ├── .gitignore
 └── PRD_업무말투변환기.md
@@ -403,8 +403,8 @@ async function convertTone() {
 > 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
 
 1. GitHub에 전체 코드 푸시
-2. Vercel에서 `frontend/` 디렉토리 연결
-3. `app.js`의 `API_BASE`를 실제 백엔드 URL로 수정
+2. Vercel에서 레포 Import → Root Directory `backend`, Preset `FastAPI`, 환경 변수 `UPSTAGE_API_KEY` 등록
+3. 프론트엔드는 `backend/public/`에 두면 Vercel이 CDN으로 서비스함 (`API_BASE = ""`라 URL 수정 불필요)
 4. 배포 후 실제 URL에서 동작 확인
 
 ---
@@ -492,7 +492,7 @@ cd backend
 uvicorn main:app --reload --port 8000
 
 # 프론트엔드 확인
-# frontend/index.html을 브라우저에서 직접 열거나 VS Code Live Server 사용
+# 백엔드 실행 후 http://localhost:8000 접속 (FastAPI가 backend/public/을 함께 서비스)
 ```
 
 ### Vercel 배포 설정

@@ -1,5 +1,6 @@
 """업무 말투 변환기 FastAPI 애플리케이션 진입점."""
 
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -7,7 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from routers import convert
 
-_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+# 프론트엔드 파일 위치: Vercel은 프로젝트 루트(backend)의 public/ 폴더를 CDN으로 직접 서비스한다.
+_FRONTEND_DIR = Path(__file__).resolve().parent / "public"
 
 app = FastAPI(
     title="업무 말투 변환기 API",
@@ -31,5 +33,7 @@ async def health_check() -> dict[str, str]:
 
 app.include_router(convert.router, prefix="/api")
 
-if _FRONTEND_DIR.exists():
+# 로컬 실행 때만 FastAPI가 화면을 직접 서비스한다.
+# Vercel(환경 변수 VERCEL 존재)에서는 public/을 플랫폼이 처리하므로 마운트하지 않는다.
+if _FRONTEND_DIR.exists() and not os.getenv("VERCEL"):
     app.frontend("/", directory=str(_FRONTEND_DIR))
