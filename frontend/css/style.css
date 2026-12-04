@@ -1,0 +1,200 @@
+/* 업무 말투 변환기 — 기본 스타일 */
+:root {
+    --ink: #1f2a3c;        /* 본문 글자 */
+    --ink-soft: #5b6678;   /* 보조 글자 */
+    --line: #d5dbe4;       /* 테두리 */
+    --paper: #ffffff;      /* 입력칸 바탕 */
+    --bg: #eef2f6;         /* 페이지 바탕 */
+    --accent: #2456c9;     /* 선택 · 버튼 */
+    --accent-soft: #e4ecfb;
+    --error: #b42318;
+    --radius-lg: 14px;
+    --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+}
+
+/* 머리말 */
+.intro h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.intro p {
+    margin: 0 0 36px;
+    color: var(--ink-soft);
+}
+
+/* 수신 대상 선택 */
+.targets h2 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.target-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.target-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.target-btn:hover { border-color: var(--accent); }
+
+.target-name { font-weight: 700; }
+.target-desc { font-size: 0.875rem; color: var(--ink-soft); }
+
+.target-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.target-btn.active .target-desc { color: #dbe5fb; }
+
+/* 입력 · 결과 영역 */
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.pane {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+}
+
+.pane.result { background: #f8faff; }
+
+.pane-title {
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+textarea {
+    flex: 1;
+    min-height: 240px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+textarea::placeholder { color: #98a2b3; }
+
+.pane-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    min-height: 44px;
+}
+
+.count, .status { font-size: 0.875rem; color: var(--ink-soft); }
+.status.error { color: var(--error); }
+
+/* 버튼 */
+.convert-btn, .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.convert-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+}
+
+.convert-btn:hover { background: #1b47ad; }
+
+.copy-btn {
+    border: 1.5px solid var(--accent);
+    background: var(--paper);
+    color: var(--accent);
+}
+
+.copy-btn:hover:not(:disabled) { background: var(--accent-soft); }
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button:focus-visible, textarea:focus-visible {
+    outline: 3px solid #9db8f0;
+    outline-offset: 2px;
+}
+
+/* 로딩 표시 */
+.spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.convert-btn.loading .spinner { display: inline-block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner { animation-duration: 2.4s; }
+    .target-btn { transition: none; }
+}
+
+/* 모바일 */
+@media (max-width: 760px) {
+    .page { padding: 32px 16px 48px; }
+    .intro h1 { font-size: 1.6rem; }
+    .target-list { grid-template-columns: 1fr 1fr; }
+    .workspace { grid-template-columns: 1fr; }
+    textarea { min-height: 180px; }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>업무 말투 변환기</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page">
+        <header class="intro">
+            <h1>업무 말투 변환기</h1>
+            <p>편하게 적은 말을 받는 사람에 맞는 업무 말투로 바꿔 드려요.</p>
+        </header>
+
+        <!-- F-02 수신 대상 선택 -->
+        <section class="targets" aria-labelledby="targetsTitle">
+            <h2 id="targetsTitle">누구에게 보내나요?</h2>
+            <div class="target-list" role="radiogroup" aria-labelledby="targetsTitle">
+                <button type="button" class="target-btn" role="radio" aria-checked="false" data-target="boss">
+                    <span class="target-name">상사 · 임원</span>
+                    <span class="target-desc">격식 있고 간결하게</span>
+                </button>
+                <button type="button" class="target-btn" role="radio" aria-checked="false" data-target="colleague">
+                    <span class="target-name">타팀 동료</span>
+                    <span class="target-desc">정중하고 협조적으로</span>
+                </button>
+                <button type="button" class="target-btn" role="radio" aria-checked="false" data-target="client">
+                    <span class="target-name">고객 · 외부</span>
+                    <span class="target-desc">친절하고 믿음직하게</span>
+                </button>
+                <button type="button" class="target-btn" role="radio" aria-checked="false" data-target="team">
+                    <span class="target-name">팀 내 동료</span>
+                    <span class="target-desc">짧고 실무적으로</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <!-- F-01 텍스트 입력 -->
+            <div class="pane">
+                <label for="inputText" class="pane-title">하고 싶은 말</label>
+                <textarea id="inputText" maxlength="1000"
+                    placeholder="예) 내일까지 보고서 제출 어려울 것 같음"></textarea>
+                <div class="pane-foot">
+                    <span id="charCount" class="count">0 / 1000</span>
+                    <button type="button" id="convertBtn" class="convert-btn">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span class="btn-label">변환하기</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- F-04 결과 출력 / F-06 복사 -->
+            <div class="pane result">
+                <label for="outputText" class="pane-title">바뀐 말투</label>
+                <textarea id="outputText" readonly
+                    placeholder="받는 사람을 고르고 [변환하기]를 누르면 여기에 결과가 나와요."></textarea>
+                <div class="pane-foot">
+                    <!-- F-05 로딩 / 오류 / 복사 안내 -->
+                    <span id="status" class="status" role="status" aria-live="polite"></span>
+                    <button type="button" id="copyBtn" class="copy-btn" disabled>복사하기</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
